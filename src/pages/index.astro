@@ -1,11 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import NeuronField from '../components/NeuronField.astro';
+import { Image } from 'astro:assets';
+import neurons from '../assets/neurons.png';
 import { url } from '../lib';
 ---
 <Base overlayHeader>
   <section class="hero">
-    <NeuronField />
+    <Image
+      class="bg"
+      src={neurons}
+      alt=""
+      widths={[640, 960, 1371]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      format="webp"
+    />
     <div class="shade"></div>
     <div class="content">
       <p class="eyebrow">TicTrack.org · Research project</p>
@@ -47,10 +57,18 @@ import { url } from '../lib';
     color: #fff;
     background: #04060f;
   }
+  .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 50%;
+  }
   .shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(4, 6, 15, 0.8) 0%, rgba(4, 6, 15, 0.35) 60%, rgba(4, 6, 15, 0.15) 100%);
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.1) 55%, rgba(0, 0, 0, 0) 100%);
   }
   .content {
     position: relative;
