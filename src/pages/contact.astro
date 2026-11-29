@@ -1,0 +1,46 @@
+---
+import Page from '../layouts/Page.astro';
+
+// Paste the Google Form's embed URL here (Send → <> embed → copy the src="..." value).
+// It looks like: https://docs.google.com/forms/d/e/XXXXXXXX/viewform?embedded=true
+// Leave empty to show a placeholder.
+const GOOGLE_FORM_EMBED_URL = '';
+const FORM_HEIGHT = 900;
+---
+<Page
+  title="Contact"
+  lede="Questions about the project, interested in taking part, or want to collaborate? We'd love to hear from you."
+>
+  {GOOGLE_FORM_EMBED_URL ? (
+    <div class="form-wrap">
+      <iframe
+        src={GOOGLE_FORM_EMBED_URL}
+        width="100%"
+        height={FORM_HEIGHT}
+        title="TicTrack contact form"
+        loading="lazy"
+      >Loading…</iframe>
+    </div>
+  ) : (
+    <div class="placeholder">
+      <p><strong>The contact form is being set up.</strong> Please check back soon.</p>
+    </div>
+  )}
+</Page>
+
+<style>
+  .form-wrap {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+  iframe { display: block; border: 0; }
+  .placeholder {
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    background: var(--bg-soft);
+  }
+</style>

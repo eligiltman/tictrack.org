@@ -1,0 +1,7 @@
+---
+import Page from '../layouts/Page.astro';
+import { url } from '../lib';
+---
+<Page title="Page not found" lede="Sorry, we couldn't find that page.">
+  <p><a href={url()}>Return to the homepage →</a></p>
+</Page>

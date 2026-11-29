@@ -1,0 +1,63 @@
+---
+import Page from '../layouts/Page.astro';
+import { url } from '../lib';
+---
+<Page
+  title="Contribute Data"
+  lede="Coming soon: help us build a better tic detector by sharing your data."
+>
+  <div class="soon">
+    <span class="badge">Coming soon</span>
+    <p>Data contribution is not open yet. We are setting up the app, consent process and secure upload system.</p>
+  </div>
+
+  <h2>Why we need your data</h2>
+  <p>
+    TicTrack detects tics from AirPods head-motion data. To make detection accurate, we need to train
+    and test our algorithm on <strong>real recordings from many different people</strong>. Tics vary
+    a lot between individuals and change over time, so a detector that works well for one person may
+    miss tics for someone else.
+  </p>
+  <p>
+    We will be asking people to <strong>upload motion recordings</strong>, ideally with labels showing
+    when tics happened, so we can improve our algorithm for detecting tics.
+  </p>
+
+  <h2>What contributing will involve</h2>
+  <ul>
+    <li>Wearing compatible AirPods while using the TicTrack iOS app</li>
+    <li>Optionally marking tics as they happen, which greatly improves the training data</li>
+    <li>Uploading de-identified motion data with your informed consent</li>
+    <li>Optionally logging context such as food, sleep and stress, to support trigger research</li>
+  </ul>
+  <p>
+    People without tics can help too. Recordings of ordinary daily movement help the algorithm avoid
+    false positives.
+  </p>
+
+  <h2>Want to be notified?</h2>
+  <p>
+    If you'd like to take part when data contribution opens, please <a href={url('contact')}>get in touch</a>.
+  </p>
+</Page>
+
+<style>
+  .soon {
+    border: 1px dashed var(--accent-strong);
+    background: linear-gradient(135deg, rgba(94, 224, 200, 0.12), rgba(106, 168, 255, 0.08));
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+  }
+  .soon p { margin: 0.5rem 0 0; }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #06201b;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+  }
+</style>

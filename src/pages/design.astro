@@ -1,0 +1,164 @@
+---
+import Page from '../layouts/Page.astro';
+
+const stages = [
+  { name: 'AirPods', detail: 'Head-motion sensors' },
+  { name: 'iOS app', detail: 'Streams data at ~25 Hz' },
+  { name: 'Signal processing', detail: 'Filter, window, extract features' },
+  { name: 'Tic detector', detail: 'On-device model, real time' },
+  { name: 'Event log', detail: 'Tics plus context: food, sleep, stress' },
+  { name: 'Research analysis', detail: 'Test hypotheses within and across people' },
+];
+---
+<Page
+  title="Design"
+  lede="How TicTrack turns head motion from AirPods into reliable, timestamped tic counts."
+>
+  <h2>Why a new measurement platform?</h2>
+  <p>
+    Research on tics usually measures them with clinician rating scales, such as the Yale Global Tic
+    Severity Scale, or by counting tics in short video clips. These methods are useful, but they are
+    occasional, subjective and expensive. They cannot show how tic frequency rises and falls over
+    hours and days in everyday life. Without that, it is very hard to test questions like
+    <em>"Does caffeine make my tics worse?"</em>
+  </p>
+  <p>
+    TicTrack aims to make tic measurement <strong>continuous, objective and cheap</strong>, using
+    earbuds that many people already own.
+  </p>
+
+  <h2>System overview</h2>
+  <ol class="pipeline">
+    {stages.map((s, i) => (
+      <li>
+        <span class="num">{i + 1}</span>
+        <span class="name">{s.name}</span>
+        <span class="detail">{s.detail}</span>
+      </li>
+    ))}
+  </ol>
+
+  <h3>1. Sensing: AirPods motion data</h3>
+  <p>
+    Recent AirPods models (AirPods Pro, AirPods 3rd generation and later, and AirPods Max) contain
+    motion sensors that iOS uses for spatial audio. Through Apple's Core Motion framework
+    (<code>CMHeadphoneMotionManager</code>), an app can read the wearer's head motion:
+  </p>
+  <ul>
+    <li><strong>Attitude</strong>: head orientation (pitch, roll, yaw)</li>
+    <li><strong>Rotation rate</strong>: how fast the head is turning on each axis</li>
+    <li><strong>User acceleration</strong>: linear acceleration with gravity removed</li>
+    <li><strong>Gravity</strong>: the direction of gravity relative to the head</li>
+  </ul>
+  <p>
+    Many common motor tics involve the head and neck: head jerks, nods, shakes, shoulder shrugs that
+    move the head, and eye or facial tics with associated head motion. These produce short, sharp
+    motion patterns that look different from ordinary movements like walking or turning to look at
+    something.
+  </p>
+
+  <h3>2. The iOS app</h3>
+  <p>
+    Participants will use a TicTrack iOS app for the length of the study. The app will:
+  </p>
+  <ul>
+    <li>Connect to the participant's AirPods and record motion data in the background</li>
+    <li>Run tic detection on the phone in real time</li>
+    <li>Let participants quickly label events ("that was a tic", "that wasn't") to provide ground truth</li>
+    <li>Collect context through a short diary: meals and drinks, caffeine, sleep, stress, medication and activity</li>
+    <li>Upload de-identified data securely, only with the participant's consent</li>
+  </ul>
+
+  <h3>3. Signal processing</h3>
+  <p>
+    Raw sensor streams are cleaned and split into short overlapping windows of about 1–2 seconds.
+    For each window we compute features such as peak angular velocity, jerk (the rate of change of
+    acceleration), spectral energy, and how quickly the movement starts and stops. Tics tend to be
+    sudden, brief and repeated, and these features are designed to capture that.
+  </p>
+
+  <h3>4. Real-time tic detection</h3>
+  <p>
+    A lightweight model running on the phone (for example, using Core ML) classifies each window and
+    merges positive windows into discrete <strong>tic events</strong>. Each event has a start time,
+    duration, intensity and axis of motion. We plan to begin with a model trained on pooled data
+    and then personalize it for each participant, because tics vary a lot from person to person.
+  </p>
+  <div class="callout">
+    <p>
+      <strong>Ground truth matters.</strong> To check accuracy, we will compare the detector's output
+      with participant labels and with short, consented video calibration sessions in which tics are
+      counted by trained raters. We will report sensitivity, precision and false-positive rate per hour.
+    </p>
+  </div>
+
+  <h3>5. Event log and context</h3>
+  <p>
+    Detected tics are combined with the participant's diary entries and the times the AirPods were
+    worn. This produces a timeline such as tics per 15 minutes, which can be lined up against
+    possible triggers.
+  </p>
+
+  <h3>6. Research analysis</h3>
+  <p>
+    With continuous measurement, each participant can serve as their own control. For example, we can
+    compare tic rates in the hours after caffeine with matched periods without it, while accounting
+    for time of day, sleep and stress. Pooling these comparisons across many participants lets us
+    test hypotheses about triggers that have so far relied on self-report.
+  </p>
+
+  <h2>Privacy and safety</h2>
+  <ul>
+    <li>Participation is voluntary and based on informed consent. Participants can withdraw at any time.</li>
+    <li>Motion data is processed on the phone, and only de-identified data is uploaded.</li>
+    <li>No audio or video is recorded during normal use.</li>
+    <li>TicTrack is a research tool. It is not a medical device and does not diagnose or treat any condition.</li>
+  </ul>
+
+  <h2>Known limitations</h2>
+  <ul>
+    <li><strong>Vocal tics</strong> are not captured by motion sensors. We may explore other methods later.</li>
+    <li><strong>Tics that don't move the head</strong>, such as some hand, leg or trunk tics, may be missed.</li>
+    <li><strong>Wear time</strong>: data exists only while AirPods are being worn.</li>
+    <li><strong>Hardware</strong>: only AirPods models with motion sensors and a supported iPhone will work.</li>
+  </ul>
+</Page>
+
+<style>
+  .pipeline {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.75rem;
+    counter-reset: none;
+  }
+  .pipeline li {
+    position: relative;
+    margin: 0;
+    padding: 1rem 1rem 1rem 3.25rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    display: flex;
+    flex-direction: column;
+  }
+  .num {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #06201b;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: grid;
+    place-items: center;
+  }
+  .name { font-weight: 600; }
+  .detail { font-size: 0.9rem; color: var(--ink-soft); }
+  code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; border-radius: 4px; }
+</style>

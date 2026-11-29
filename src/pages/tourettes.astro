@@ -1,0 +1,135 @@
+---
+import Page from '../layouts/Page.astro';
+import { url } from '../lib';
+---
+<Page
+  title="About Tourette's"
+  lede="Tourette syndrome is a common neurodevelopmental condition defined by tics. Here is what it is, who it affects, and why better measurement matters."
+>
+  <h2>What is Tourette syndrome?</h2>
+  <p>
+    Tourette syndrome (TS) is a neurological condition that starts in childhood. It causes
+    <strong>tics</strong>: sudden, repeated movements or sounds that are hard to control. It is
+    named after the French neurologist Georges Gilles de la Tourette, who described it in 1885.
+  </p>
+  <p>A diagnosis of Tourette syndrome requires all of the following:</p>
+  <ul>
+    <li><strong>Multiple motor tics and at least one vocal tic</strong>, though not necessarily at the same time</li>
+    <li>Tics that have been present for <strong>more than a year</strong> (they may come and go)</li>
+    <li>Onset <strong>before age 18</strong></li>
+    <li>Tics that are not caused by medication, drugs or another medical condition</li>
+  </ul>
+  <p>
+    TS is one of several <em>tic disorders</em>. Others include persistent (chronic) motor or vocal
+    tic disorder, where a person has only one type of tic, and provisional tic disorder, where tics
+    have lasted less than a year.
+  </p>
+
+  <h2>How many people have it?</h2>
+  <div class="stats">
+    <div class="stat"><b>~1 in 160</b><span>US children aged 5–14 estimated to have TS (CDC)</span></div>
+    <div class="stat"><b>~50%</b><span>of children with TS may be undiagnosed</span></div>
+    <div class="stat"><b>3–4×</b><span>more common in boys than in girls</span></div>
+    <div class="stat"><b>~86%</b><span>of diagnosed children also have another condition, such as ADHD or OCD</span></div>
+  </div>
+  <p>
+    Studies around the world estimate that Tourette syndrome affects about <strong>0.3% to 1%</strong>
+    of school-age children. Short-lived tics are much more common: as many as 1 in 5 children have
+    tics at some point. Because many people with mild TS are never diagnosed, the true number is
+    probably higher than official counts.
+  </p>
+
+  <h2>What is a tic?</h2>
+  <p>
+    A tic is a sudden, quick, repeated movement or sound. Tics are usually described along two dimensions:
+  </p>
+  <table>
+    <thead>
+      <tr><th></th><th>Simple</th><th>Complex</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>Motor</th>
+        <td>Eye blinking, head jerking, shoulder shrugging, facial grimacing, nose twitching</td>
+        <td>Touching objects, hopping, bending or twisting, combined movements, copying others' gestures</td>
+      </tr>
+      <tr>
+        <th>Vocal</th>
+        <td>Sniffing, throat clearing, grunting, coughing, squeaking</td>
+        <td>Saying words or phrases, repeating one's own or others' words, changing pitch or volume</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Some features of tics:</p>
+  <ul>
+    <li>
+      <strong>Premonitory urge.</strong> Many people feel an uncomfortable sensation before a tic,
+      like an itch or a building pressure, which the tic briefly relieves.
+    </li>
+    <li>
+      <strong>Partly suppressible.</strong> Tics can often be held back for a while, but this takes
+      effort and the urge usually builds up.
+    </li>
+    <li>
+      <strong>They wax and wane.</strong> Tics change in type, frequency and severity over weeks and
+      months. Old tics disappear and new ones appear.
+    </li>
+    <li>
+      <strong>They respond to context.</strong> Stress, excitement, tiredness and illness often make
+      tics worse. Focused activities, such as playing music or sports, often reduce them.
+    </li>
+  </ul>
+  <div class="callout">
+    <p>
+      <strong>A common myth:</strong> involuntary swearing (<em>coprolalia</em>) is often shown in the
+      media, but only about 10–15% of people with Tourette syndrome have it.
+    </p>
+  </div>
+
+  <h2>Course and treatment</h2>
+  <p>
+    Tics usually begin between ages 5 and 7 and are often most severe around ages 10 to 12. For many
+    people, tics improve a lot during the late teens and early adulthood, but some adults continue to
+    have significant tics.
+  </p>
+  <p>
+    Many people with mild tics need no treatment. When tics cause pain, distress or problems at
+    school, work or in social life, the options include:
+  </p>
+  <ul>
+    <li>
+      <strong>Behavioral therapy</strong>: Comprehensive Behavioral Intervention for Tics (CBIT),
+      based on habit reversal training, is a recommended first-line treatment.
+    </li>
+    <li>
+      <strong>Medication</strong>: for example alpha-2 agonists (guanfacine, clonidine) or certain
+      antipsychotic and dopamine-modulating drugs.
+    </li>
+    <li><strong>Deep brain stimulation</strong>: considered for rare, severe cases that don't respond to other treatment.</li>
+    <li><strong>Treating co-occurring conditions</strong> such as ADHD, OCD and anxiety, which often affect quality of life more than the tics do.</li>
+  </ul>
+
+  <h2>Why measurement matters</h2>
+  <p>
+    People with tics and their families often report that certain things make tics worse, such as
+    caffeine, sugar, specific foods, screen time or poor sleep. But tics naturally vary from hour to
+    hour, so it is very difficult to tell a real trigger from chance. The research evidence on most
+    of these triggers is limited and mostly based on self-report surveys.
+  </p>
+  <p>
+    TicTrack is building a way to <a href={url('design')}>measure tics continuously and objectively</a>,
+    so these questions can be tested properly.
+  </p>
+
+  <h2>Learn more</h2>
+  <ul class="sources">
+    <li><a href="https://www.cdc.gov/tourette-syndrome/" rel="noopener">CDC: Tourette Syndrome</a></li>
+    <li><a href="https://www.ninds.nih.gov/health-information/disorders/tourette-syndrome" rel="noopener">NIH / NINDS: Tourette Syndrome</a></li>
+    <li><a href="https://tourette.org/" rel="noopener">Tourette Association of America</a></li>
+    <li><a href="https://www.nhs.uk/conditions/tourettes-syndrome/" rel="noopener">NHS: Tourette's syndrome</a></li>
+  </ul>
+  <p class="sources">
+    This page is for general information and is not medical advice. If you have concerns about tics,
+    talk to a doctor.
+  </p>
+</Page>

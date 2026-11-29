@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import NeuronField from '../components/NeuronField.astro';
+import { url } from '../lib';
+---
+<Base overlayHeader>
+  <section class="hero">
+    <NeuronField />
+    <div class="shade"></div>
+    <div class="content">
+      <p class="eyebrow">TicTrack.org · Research project</p>
+      <h1>Tic Track</h1>
+      <p class="tagline">A platform for reliable tic tracking, using AirPods.</p>
+      <a class="btn" href={url('tourettes')}>Explore</a>
+    </div>
+  </section>
+
+  <section class="pillars">
+    <div class="grid">
+      <article>
+        <h2>Measure</h2>
+        <p>AirPods already contain motion sensors. TicTrack reads head-motion data and finds head and neck tics as they happen, without cameras or manual tallies.</p>
+        <a href={url('design')}>How it works →</a>
+      </article>
+      <article>
+        <h2>Understand</h2>
+        <p>Tourette syndrome affects up to 1 in 100 children. Many people suspect that foods, sleep or stress change their tics, but few of these ideas have been tested.</p>
+        <a href={url('tourettes')}>About Tourette's →</a>
+      </article>
+      <article>
+        <h2>Contribute</h2>
+        <p>Detection gets better with more labelled data. Soon you will be able to upload recordings to help improve the algorithm.</p>
+        <a href={url('contribute')}>Contribute data →</a>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    background: #04060f;
+  }
+  .shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(4, 6, 15, 0.8) 0%, rgba(4, 6, 15, 0.35) 60%, rgba(4, 6, 15, 0.15) 100%);
+  }
+  .content {
+    position: relative;
+    width: 100%;
+    max-width: var(--max-wide);
+    margin: 0 auto;
+    padding: 6rem 1.25rem 4rem;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin: 0 0 1rem;
+  }
+  h1 {
+    color: #fff;
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    line-height: 0.95;
+    margin: 0 0 1.25rem;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  }
+  .tagline {
+    font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+    max-width: 34rem;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0 0 2.25rem;
+  }
+  .pillars { background: var(--bg-soft); }
+  .grid {
+    max-width: var(--max-wide);
+    margin: 0 auto;
+    padding: 4rem 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 2rem;
+  }
+  article h2 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+  article p { color: var(--ink-soft); margin: 0 0 0.75rem; }
+  article a { color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+  article a:hover { text-decoration: underline; }
+</style>
