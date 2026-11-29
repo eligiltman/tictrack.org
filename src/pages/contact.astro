@@ -1,5 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
+import { Image } from 'astro:assets';
+import eli from '../assets/eli.jpg';
 
 // Paste the Google Form's embed URL here (Send → <> embed → copy the src="..." value).
 // It looks like: https://docs.google.com/forms/d/e/XXXXXXXX/viewform?embedded=true
@@ -11,6 +13,15 @@ const FORM_HEIGHT = 900;
   title="Contact"
   lede="Questions about the project, interested in taking part, or want to collaborate? We'd love to hear from you."
 >
+  <section class="person">
+    <Image src={eli} alt="Eli Giltman" width={320} height={320} widths={[160, 320]} sizes="160px" class="photo" />
+    <div>
+      <h2>Eli Giltman</h2>
+      <p class="role">Project lead, TicTrack</p>
+      <p>Use the form below to get in touch. I read every message.</p>
+    </div>
+  </section>
+
   {GOOGLE_FORM_EMBED_URL ? (
     <div class="form-wrap">
       <iframe
@@ -29,6 +40,27 @@ const FORM_HEIGHT = 900;
 </Page>
 
 <style>
+  .person {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .photo {
+    width: 160px;
+    height: 160px;
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 40% 50%;
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent);
+  }
+  .person h2 { margin: 0; }
+  .person .role { margin: 0.1rem 0 0.5rem; color: var(--accent-ink); font-weight: 600; }
+  .person p { margin-top: 0; margin-bottom: 0; }
+  @media (max-width: 520px) {
+    .person { flex-direction: column; text-align: center; }
+  }
   .form-wrap {
     border: 1px solid var(--line);
     border-radius: 12px;

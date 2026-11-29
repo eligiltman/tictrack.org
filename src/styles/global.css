@@ -30,27 +30,25 @@ body {
 img, svg { max-width: 100%; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.2; color: var(--ink); }
 
-.page-hero {
-  background:
-    radial-gradient(ellipse at 80% 0%, rgba(94, 224, 200, 0.18), transparent 60%),
-    linear-gradient(160deg, #0b1226 0%, #101b38 100%);
-  color: #fff;
+.page-title {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
 }
-.page-hero .inner {
-  max-width: var(--max-wide);
-  margin: 0 auto;
-  padding: 3.5rem 1.25rem 3rem;
+.page-title h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
 }
-.page-hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.75rem; }
-.page-hero .lede { font-size: 1.2rem; color: rgba(255, 255, 255, 0.8); max-width: 42rem; margin: 0; }
+.page-title .lede { font-size: 1.15rem; color: var(--ink-soft); margin: 0; }
 
 .prose {
   width: 100%;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: 3rem 1.25rem 4rem;
 }
-.prose h2 { font-size: 1.6rem; margin: 2.5rem 0 0.75rem; }
+.prose h2 { font-size: 1.5rem; margin: 2.25rem 0 0.75rem; }
 .prose h3 { font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
 .prose a { color: var(--accent-ink); }
 .prose ul, .prose ol { padding-left: 1.25rem; }
