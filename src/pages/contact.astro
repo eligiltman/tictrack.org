@@ -23,7 +23,7 @@ const FORM_HEIGHT = 900;
   </section>
 
   {GOOGLE_FORM_EMBED_URL ? (
-    <div class="form-wrap">
+    <div>
       <iframe
         src={GOOGLE_FORM_EMBED_URL}
         width="100%"
@@ -33,9 +33,7 @@ const FORM_HEIGHT = 900;
       >Loading…</iframe>
     </div>
   ) : (
-    <div class="placeholder">
-      <p><strong>The contact form is being set up.</strong> Please check back soon.</p>
-    </div>
+    <p>The contact form is being set up. Please check back soon.</p>
   )}
 </Page>
 
@@ -61,18 +59,5 @@ const FORM_HEIGHT = 900;
   @media (max-width: 520px) {
     .person { flex-direction: column; text-align: center; }
   }
-  .form-wrap {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fff;
-  }
   iframe { display: block; border: 0; }
-  .placeholder {
-    border: 1px dashed var(--line);
-    border-radius: 12px;
-    padding: 2rem;
-    text-align: center;
-    background: var(--bg-soft);
-  }
 </style>

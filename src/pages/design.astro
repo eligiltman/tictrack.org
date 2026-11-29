@@ -1,14 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
 
-const stages = [
-  { name: 'AirPods', detail: 'Head-motion sensors' },
-  { name: 'iOS app', detail: 'Streams data at ~25 Hz' },
-  { name: 'Signal processing', detail: 'Filter, window, extract features' },
-  { name: 'Tic detector', detail: 'On-device model, real time' },
-  { name: 'Event log', detail: 'Tics plus context: food, sleep, stress' },
-  { name: 'Research analysis', detail: 'Test hypotheses within and across people' },
-];
 ---
 <Page
   title="Design"
@@ -27,18 +19,9 @@ const stages = [
     earbuds that many people already own.
   </p>
 
-  <h2>System overview</h2>
-  <ol class="pipeline">
-    {stages.map((s, i) => (
-      <li>
-        <span class="num">{i + 1}</span>
-        <span class="name">{s.name}</span>
-        <span class="detail">{s.detail}</span>
-      </li>
-    ))}
-  </ol>
+  <h2>How it works</h2>
 
-  <h3>1. Sensing: AirPods motion data</h3>
+  <h3>Sensing: AirPods motion data</h3>
   <p>
     Recent AirPods models (AirPods Pro, AirPods 3rd generation and later, and AirPods Max) contain
     motion sensors that iOS uses for spatial audio. Through Apple's Core Motion framework
@@ -57,7 +40,7 @@ const stages = [
     something.
   </p>
 
-  <h3>2. The iOS app</h3>
+  <h3>The iOS app</h3>
   <p>
     Participants will use a TicTrack iOS app for the length of the study. The app will:
   </p>
@@ -69,7 +52,7 @@ const stages = [
     <li>Upload de-identified data securely, only with the participant's consent</li>
   </ul>
 
-  <h3>3. Signal processing</h3>
+  <h3>Signal processing</h3>
   <p>
     Raw sensor streams are cleaned and split into short overlapping windows of about 1–2 seconds.
     For each window we compute features such as peak angular velocity, jerk (the rate of change of
@@ -77,29 +60,27 @@ const stages = [
     sudden, brief and repeated, and these features are designed to capture that.
   </p>
 
-  <h3>4. Real-time tic detection</h3>
+  <h3>Real-time tic detection</h3>
   <p>
     A lightweight model running on the phone (for example, using Core ML) classifies each window and
     merges positive windows into discrete <strong>tic events</strong>. Each event has a start time,
     duration, intensity and axis of motion. We plan to begin with a model trained on pooled data
     and then personalize it for each participant, because tics vary a lot from person to person.
   </p>
-  <div class="callout">
-    <p>
-      <strong>Ground truth matters.</strong> To check accuracy, we will compare the detector's output
+  <p>
+    To check accuracy, we will compare the detector's output
       with participant labels and with short, consented video calibration sessions in which tics are
       counted by trained raters. We will report sensitivity, precision and false-positive rate per hour.
-    </p>
-  </div>
+  </p>
 
-  <h3>5. Event log and context</h3>
+  <h3>Event log and context</h3>
   <p>
     Detected tics are combined with the participant's diary entries and the times the AirPods were
     worn. This produces a timeline such as tics per 15 minutes, which can be lined up against
     possible triggers.
   </p>
 
-  <h3>6. Research analysis</h3>
+  <h3>Research analysis</h3>
   <p>
     With continuous measurement, each participant can serve as their own control. For example, we can
     compare tic rates in the hours after caffeine with matched periods without it, while accounting
@@ -125,40 +106,5 @@ const stages = [
 </Page>
 
 <style>
-  .pipeline {
-    list-style: none;
-    padding: 0;
-    margin: 1.5rem 0 2rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 0.75rem;
-    counter-reset: none;
-  }
-  .pipeline li {
-    position: relative;
-    margin: 0;
-    padding: 1rem 1rem 1rem 3.25rem;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--bg-soft);
-    display: flex;
-    flex-direction: column;
-  }
-  .num {
-    position: absolute;
-    left: 1rem;
-    top: 1rem;
-    width: 1.6rem;
-    height: 1.6rem;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #06201b;
-    font-weight: 700;
-    font-size: 0.85rem;
-    display: grid;
-    place-items: center;
-  }
-  .name { font-weight: 600; }
-  .detail { font-size: 0.9rem; color: var(--ink-soft); }
   code { font-size: 0.9em; background: var(--bg-soft); padding: 0.1em 0.35em; border-radius: 4px; }
 </style>

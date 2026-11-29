@@ -11,4 +11,6 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  // Keep whitespace around inline tags (e.g. <strong>) that start or end a source line.
+  compressHTML: false,
 });
